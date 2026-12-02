@@ -1,0 +1,21 @@
+flowchart TD
+    A([Usuário acessa o sistema]) --> B[Tela de login]
+    B --> C{Credenciais válidas?}
+    C -- Não --> D[Exibir mensagem de erro]
+    D --> B
+    C -- Sim --> E[Firebase Authentication]
+    E --> F[Painel de chamados]
+    F --> G[Front-end HTML, CSS e JavaScript]
+    G <--> H[Cloud Firestore]
+    H --> I[(Banco de dados em nuvem)]
+    F --> J{Ação do usuário}
+    J --> K[Novo chamado]
+    J --> L[Alterar status]
+    J --> M[Pesquisar / filtrar]
+    K --> N[Validar formulário]
+    N --> H
+    L --> H
+    H --> O[Listener onSnapshot]
+    O --> P[Atualização automática nas telas conectadas]
+    P --> F
+    M --> F
